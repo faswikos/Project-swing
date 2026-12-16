@@ -1,0 +1,20 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/ProjectSwing.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectSwing-Android-APK
+          path: build/ProjectSwing.apk
